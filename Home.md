@@ -75,7 +75,7 @@ XYZ: [0.45171125999999995, 0.0, 9.81445374]
 
 ## Going beyond
 
-I plan to keep developing the ADXL345 in my free time but you don't need to wait for me. You can use the ADXL345 module to read and write registers yourself which allows you the ability to easily develop the additional things that you need for your project.
+I plan to keep developing the ADXL345 in my free time but you don't need to wait for me. You can use the ADXL345 module to read and write registers yourself which allows you the ability to easily develop the additional things that you need for your project. **WARNING:**Be sure to read the [datasheet](https://github.com/wrh2/ADXL345/blob/main/doc/ADXL345.pdf) to ensure that you know what you are doing when using this feature.
 
 Grab the register map like so
 
