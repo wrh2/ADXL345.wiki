@@ -73,6 +73,71 @@ XYZ: [0.45171125999999995, 0.0, 9.81445374]
 XYZ: [0.45171125999999995, 0.0, 9.81445374]
 ```
 
+## Standard features
+
+### Resolution
+
+Resolution is configured at initialization. Fixed resolution is 10-bits. Full resolution up to 13-bit resolution at +/-16 g with 4 mg/LSB scale factor in all g ranges. Full resolution is the default selection.
+
+```
+myAccelerometer = ADXL345(full_resolution=False) # use fixed 10-bit resolution
+```
+
+### Measurement range
+
+Supports 2g, 4g, 8g, 16g.
+
+Use the constants defined in ADXL345.py
+
+```
+ADXL345_ACC_SCALE_2G = 0
+ADXL345_ACC_SCALE_4G = 1
+ADXL345_ACC_SCALE_8G = 2
+ADXL345_ACC_SCALE_16G = 3
+```
+
+**Note:** Sensitivity varies based on the range when not in full resolution mode so be sure to use the appropriate value based on the desired range.
+
+4g range example
+
+```
+myAccelerometer = ADXL345(sensitivity=ADXL345_ACC_SENSITIVITY_4G_TYP, scale=ADXL345_ACC_SCALE_4G, full_resolution=False)
+```
+
+### Measurement data
+
+You can get data from 1 or all axes.
+
+X-axis example
+
+```
+>>> myAccelerometer.getX()
+0.459108
+```
+
+All axes example
+
+```
+>>> myAccelerometer.getXYZ()
+(0.42084900000000003, 0.0, 9.18216) # (X, Y, Z)
+```
+
+#### Raw data
+
+All axes raw data example
+
+```
+>>> myAccelerometer.getXYZ(raw=True)
+(11, 0, 237)
+```
+
+Example calculation of measurement
+
+```
+>>> c_int16(237).value*ADXL345_ACC_SENSITIVITY_2G_TYP
+9.067383
+```
+
 ## Going beyond
 
 I plan to keep developing the ADXL345 in my free time but you don't need to wait for me. You can use the ADXL345 module to read and write registers yourself which allows you the ability to easily develop the additional things that you need for your project. **WARNING:** Be sure to read the [datasheet](https://github.com/wrh2/ADXL345/blob/main/doc/ADXL345.pdf) to ensure that you know what you are doing when using this feature.
